@@ -11,14 +11,15 @@ async function main() {
     // });
     // console.log(result);
 
-    // const users = await prisma.user.findUniqueOrThrow({where: {id: 4}})
-    // console.log(users);
+    const users = await prisma.user.findMany({})
+    console.log(users);
 
-    const updateuser = await prisma.user.update({
-        where: { id: 2 },
-        data: { name: "Wafi", email: "wafi@gamil.com" },
-    });
-    console.log(updateuser);
+    // const updated = await prisma.user.updateManyAndReturn({where: {id: {gt: 2}}, data: {profilePhoto: null}});
+
+    // console.log(updated);
+
+    const deleted = await prisma.user.deleteMany({where:{id: {gt: 3}}});
+    console.log(deleted);
 }
 
 main();
